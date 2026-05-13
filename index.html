@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI Calculator Website</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<!-- LOGIN PAGE -->
+
+<div class="card" id="loginPage">
+
+    <div class="header">
+        <h1>Login</h1>
+        <p>Login to Continue</p>
+    </div>
+
+    <input type="text" id="username" placeholder="Username">
+
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+</div>
+
+<!-- BMI PAGE -->
+
+<div class="card hidden" id="bmiPage">
+
+    <div class="header">
+        <h1>BMI Calculator</h1>
+        <p>Know your health status</p>
+    </div>
+
+    <div class="unit-toggle">
+        <button id="metricBtn" class="active" onclick="setUnit('metric')">Metric</button>
+        <button id="imperialBtn" onclick="setUnit('imperial')">Imperial</button>
+    </div>
+
+    <form method="POST" action="BMI calculator.php">
+
+        <input type="hidden" name="unit" id="unit" value="metric">
+
+        <input type="number" step="0.1" name="weight" placeholder="Enter Weight" required>
+
+        <input type="number" step="0.1" name="height" placeholder="Enter Height" required>
+
+        <button type="submit">Calculate BMI</button>
+
+    </form>
+
+    <div class="result-box hidden" id="resultBox">
+
+        <div class="bmi-value" id="bmiValue"></div>
+
+        <div class="category" id="bmiCategory"></div>
+
+        <div class="advice" id="bmiAdvice"></div>
+
+    </div>
+
+    <button class="saved-btn" onclick="showSavedList()">
+        View Saved List
+    </button>
+
+    <a href="?logout=1" class="logout-btn">Logout</a>
+
+</div>
+
+<!-- SAVED LIST PAGE -->
+
+<div class="card hidden" id="savedPage">
+
+    <div class="header">
+        <h1>Saved BMI Records</h1>
+    </div>
+
+    <table>
+
+        <tr>
+            <th>Weight</th>
+            <th>Height</th>
+            <th>BMI</th>
+            <th>Status</th>
+        </tr>
+
+        <tr>
+            <td colspan="4" style="color: #94a3b8;">No saved records available.</td>
+        </tr>
+
+    </table>
+
+    <button class="back-btn" onclick="backToBMI()">
+        Back
+    </button>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
